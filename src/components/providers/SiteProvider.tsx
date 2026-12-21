@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { GRAPHY_LOGIN_URL } from "@/data/navigation";
 
 export interface CartItem {
   id: string;
@@ -56,9 +57,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const openLogin = (mode: "signup" | "login" = "signup") => {
-    setLoginMode(mode);
-    setLoginOpen(true);
+  const openLogin = (_mode: "signup" | "login" = "login") => {
+    window.location.href = GRAPHY_LOGIN_URL;
   };
 
   const closeLogin = () => setLoginOpen(false);

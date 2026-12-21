@@ -22,5 +22,9 @@ export const GRAPHY_URL =
 
 export const YOUTUBE_URL = "https://www.youtube.com/c/GraphyUniversity";
 
+export const GRAPHY_LOGIN_URL =
+  process.env.NEXT_PUBLIC_GRAPHY_LOGIN_URL ||
+  "https://changeworxconsulting.graphy.com/t/u/activeCourses";
+
 export const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/GrtLXvvjF0kLNqmqEDFikn?s=hd&p=i&ilr=4";

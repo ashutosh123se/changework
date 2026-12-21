@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useSite } from "@/components/providers/SiteProvider";
+import { GRAPHY_LOGIN_URL } from "@/data/navigation";
 
 export function AuthCard({
   initialMode = "signup",
@@ -25,13 +26,7 @@ export function AuthCard({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isValid) {
-      setNotice("Please fill in all required fields with a valid email and password (4+ chars).");
-      return;
-    }
-    setNotice(
-      "Authentication requires connecting the Graphy learner auth endpoint (pending production credentials)."
-    );
+    window.location.href = GRAPHY_LOGIN_URL;
   };
 
   return (
@@ -128,11 +123,9 @@ export function AuthCard({
 
       <button
         type="button"
-        onClick={() =>
-          setNotice(
-            "Google OAuth sign-in is handled via Graphy authentication in production (pending OAuth configuration)."
-          )
-        }
+        onClick={() => {
+          window.location.href = GRAPHY_LOGIN_URL;
+        }}
         className="flex w-full items-center justify-center gap-2.5 rounded-md border border-gray-200 bg-white py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
       >
         <svg width="18" height="18" viewBox="0 0 48 48">
